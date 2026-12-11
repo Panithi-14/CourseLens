@@ -1,10 +1,11 @@
 
+import os
 import re
-from datetime import time
 
 import streamlit as st
 
 from src.queries import search_courses
+from src.day_mapping import day_label
 
 
 st.set_page_config(
@@ -19,16 +20,11 @@ st.caption(
     "Curriculum-aware Course Discovery & Data Traceability"
 )
 
-st.write(
-    "KMITL Computer Engineering | Curriculum 2564 | "
-    "Semester 2/2569"
-)
-
-st.info(
-    "This application uses a registration snapshot and "
-    "46 extracted elective courses. Results do not "
-    "confirm enrollment eligibility or seat availability."
-)
+if os.environ.get("POSTGRES_DB") == "courselens_demo":
+    st.warning("SYNTHETIC DEMO — fictional courses, schedules and source references. Not university data.")
+else:
+    st.write("KMITL Computer Engineering | Curriculum 2564 | Semester 2/2569")
+    st.info("Uses a selected registration snapshot and 46 extracted electives. Results do not confirm enrollment eligibility or seat availability.")
 
 
 # Search filters
@@ -70,16 +66,8 @@ with st.form("search_form"):
 
     st.markdown("**Schedule filters**")
 
-    day_labels = {
-        "All": "Any day",
-        "1": "Day 1",
-        "2": "Monday (Day 2)",
-        "3": "Day 3",
-        "4": "Day 4",
-        "5": "Day 5",
-        "6": "Day 6",
-        "7": "Day 7"
-    }
+    day_labels = {"All": "Any day"}
+    day_labels.update({str(i): day_label(str(i)) for i in range(1, 8)})
 
     day = st.selectbox(
         "Teaching day",
@@ -87,22 +75,20 @@ with st.form("search_form"):
         format_func=lambda value: day_labels[value]
     )
 
-    use_time_filter = st.checkbox(
-        "Filter by available time"
-    )
+    st.caption("Leave both times empty for no time filter, or select both to filter teaching records.")
 
     col3, col4 = st.columns(2)
 
     with col3:
         available_from = st.time_input(
             "Available from",
-            value=time(9, 0)
+            value=None
         )
 
     with col4:
         available_until = st.time_input(
             "Available until",
-            value=time(17, 0)
+            value=None
         )
 
     submitted = st.form_submit_button(
@@ -129,6 +115,12 @@ if invalid_codes:
         "Invalid course codes: " + ", ".join(invalid_codes)
     )
     st.stop()
+
+if (available_from is None) != (available_until is None):
+    st.error("Select both available times, or leave both empty.")
+    st.stop()
+
+use_time_filter = available_from is not None and available_until is not None
 
 if use_time_filter and available_from >= available_until:
     st.error(
@@ -212,6 +204,7 @@ m2.metric("Matched electives", len(matched_courses))
 m3.metric("Teaching records", teaching_rows)
 
 if teach_day or use_time_filter:
+    st.caption("Active schedule filters: " + day_labels[day] + (f" | {available_from:%H:%M}–{available_until:%H:%M}" if use_time_filter else " | no time restriction"))
     st.caption(
         "Schedule filters return individual teaching records "
         "within the selected day or time range. "
@@ -225,10 +218,21 @@ missing_from_results = [
 ]
 
 if missing_from_results:
-    st.warning(
-        "Not found under current filters: "
-        + ", ".join(missing_from_results)
-    )
+    try:
+        known_rows = search_courses(
+            course_codes=missing_from_results,
+            electives_only=False
+        )
+    except Exception as error:
+        st.error("Could not check missing codes: " + type(error).__name__)
+        st.stop()
+    known = {row["course_code"] for row in known_rows}
+    unknown = [code for code in missing_from_results if code not in known]
+    excluded = [code for code in missing_from_results if code in known]
+    if unknown:
+        st.warning("Not present in loaded sources: " + ", ".join(unknown))
+    if excluded:
+        st.warning("Known codes excluded by current filters: " + ", ".join(excluded))
 
 if not rows:
     st.warning("No results match the selected filters.")
@@ -301,10 +305,7 @@ with st.expander("View source references"):
         hide_index=True
     )
 
-st.caption(
-    "Day codes are preserved from the source API. "
-    "Only Monday (Day 2) has been verified so far."
-)
+st.caption("Day codes are preserved. Named days are shown only when verified; see docs/day_mapping.md.")
 
 st.caption(
     "CourseLens does not validate prerequisites, "

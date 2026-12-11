@@ -1,0 +1,17 @@
+digraph CourseLens {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.4", fontname="DejaVu Sans", label="CourseLens | Data pipeline", labelloc=t, fontsize=20];
+ node [shape=box, style="rounded,filled", fillcolor="#F1F5F9", color="#64748B", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+ edge [color="#64748B", arrowsize=.7, fontname="DejaVu Sans", fontsize=10];
+ pdf [label="Curriculum PDF (2564)\nSelected elective pages"]; api [label="Registration API\nSelected term 2/2569"];
+ {rank=same; pdf; api;}
+ ep [label="PyMuPDF + Regex\nParse, normalize, validate"]; ea [label="Requests\nSave original JSON"];
+ {rank=same; ep; ea;}
+ cj [label="Processed curriculum JSON"]; rj [label="Raw registration snapshot"];
+ {rank=same; cj; rj;}
+ load [label="Python ingestion\nFlatten | exact code match | transaction", fillcolor="#DBEAFE", color="#2563EB"];
+ db [label="PostgreSQL 17 (Docker Compose)\ncourses | curriculum_courses | registration_records", fillcolor="#D1FAE5", color="#047857"];
+ quality [label="SQL quality checks\nIntegration tests"]; query [label="Parameterized SQL query layer\nJOIN | grouping | filtering"];
+ ui [label="Streamlit local UI\nDiscovery | source references", fillcolor="#DBEAFE", color="#2563EB"];
+ pdf -> ep -> cj -> load; api -> ea -> rj -> load; load -> db; db -> quality; db -> query -> ui;
+ {rank=same; quality; query;}
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "curriculum2_id": "DEMO",
+    "class": "1",
+    "teachtable": [
+      {
+        "subject_type_name_en": "Synthetic group",
+        "data": [
+          {
+            "subject_id": "99000001",
+            "subject_name_th": "วิชาจำลอง Fictional Data Lab",
+            "subject_name_en": "Fictional Data Lab",
+            "credit": "3",
+            "teach_table_id": "DEMO-1",
+            "section": "1",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "2",
+            "teach_time": "09:00:00",
+            "teach_time2": "12:00:00",
+            "room_name": "Fictional room"
+          },
+          {
+            "subject_id": "99000001",
+            "subject_name_th": "วิชาจำลอง Fictional Data Lab",
+            "subject_name_en": "Fictional Data Lab",
+            "credit": "3",
+            "teach_table_id": "DEMO-2",
+            "section": "2",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "2",
+            "teach_time": "13:00:00",
+            "teach_time2": "16:00:00",
+            "room_name": "Fictional room"
+          },
+          {
+            "subject_id": "99000002",
+            "subject_name_th": "วิชาจำลอง Fictional Systems",
+            "subject_name_en": "Fictional Systems",
+            "credit": "3",
+            "teach_table_id": "DEMO-3",
+            "section": "1",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "2",
+            "teach_time": "10:00:00",
+            "teach_time2": "12:00:00",
+            "room_name": "Fictional room"
+          },
+          {
+            "subject_id": "99000004",
+            "subject_name_th": "วิชาจำลอง Fictional General Topic",
+            "subject_name_en": "Fictional General Topic",
+            "credit": "3",
+            "teach_table_id": "DEMO-4",
+            "section": "1",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "3",
+            "teach_time": "09:00:00",
+            "teach_time2": "12:00:00",
+            "room_name": "Fictional room"
+          },
+          {
+            "subject_id": "99000005",
+            "subject_name_th": "วิชาจำลอง Fictional Extra Topic",
+            "subject_name_en": "Fictional Extra Topic",
+            "credit": "3",
+            "teach_table_id": "DEMO-5",
+            "section": "1",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "4",
+            "teach_time": "09:00:00",
+            "teach_time2": "12:00:00",
+            "room_name": "Fictional room"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "curriculum2_id": "DEMO",
+    "class": "2",
+    "teachtable": [
+      {
+        "subject_type_name_en": "Synthetic group",
+        "data": [
+          {
+            "subject_id": "99000001",
+            "subject_name_th": "วิชาจำลอง Fictional Data Lab",
+            "subject_name_en": "Fictional Data Lab",
+            "credit": "3",
+            "teach_table_id": "DEMO-1",
+            "section": "1",
+            "sec_pair": null,
+            "lect_or_prac": "Demo",
+            "teach_day": "2",
+            "teach_time": "09:00:00",
+            "teach_time2": "12:00:00",
+            "room_name": "Fictional room"
+          }
+        ]
+      }
+    ]
+  }
+]

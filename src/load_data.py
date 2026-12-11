@@ -66,7 +66,7 @@ def flatten_registration(data):
     return rows
 
 
-def load_to_database(curriculum, registration_rows, all_codes):
+def load_to_database(curriculum, registration_rows, all_codes, *, curriculum_source_file="ce_con_c2564edit1.pdf"):
 
     # Prepare curriculum rows
     curriculum_rows = []
@@ -75,7 +75,7 @@ def load_to_database(curriculum, registration_rows, all_codes):
         row = {
             **course,
             "curriculum_year": CURRICULUM_YEAR,
-            "source_file": "ce_con_c2564edit1.pdf"
+            "source_file": curriculum_source_file
         }
 
         curriculum_rows.append(row)

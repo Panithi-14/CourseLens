@@ -1,0 +1,44 @@
+[
+  {
+    "course_code": "99000001",
+    "course_name_th": "วิชาจำลอง Fictional Data Lab",
+    "course_name_en": "Fictional Data Lab",
+    "credits": 3,
+    "lecture_hours": 3,
+    "lab_hours": 0,
+    "self_study_hours": 6,
+    "credit_raw": "3 (3-0-6)",
+    "category": "compulsory_elective",
+    "course_group": "Synthetic group",
+    "source_page": 1,
+    "printed_page": 1
+  },
+  {
+    "course_code": "99000002",
+    "course_name_th": "วิชาจำลอง Fictional Systems",
+    "course_name_en": "Fictional Systems",
+    "credits": 3,
+    "lecture_hours": 3,
+    "lab_hours": 0,
+    "self_study_hours": 6,
+    "credit_raw": "3 (3-0-6)",
+    "category": "major_elective",
+    "course_group": "Synthetic group",
+    "source_page": 1,
+    "printed_page": 1
+  },
+  {
+    "course_code": "99000003",
+    "course_name_th": "วิชาจำลอง Fictional Future Topic",
+    "course_name_en": "Fictional Future Topic",
+    "credits": 3,
+    "lecture_hours": 3,
+    "lab_hours": 0,
+    "self_study_hours": 6,
+    "credit_raw": "3 (3-0-6)",
+    "category": "major_elective",
+    "course_group": "Synthetic group",
+    "source_page": 1,
+    "printed_page": 1
+  }
+]

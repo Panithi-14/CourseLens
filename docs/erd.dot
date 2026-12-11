@@ -1,0 +1,11 @@
+digraph ERD {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.5", ranksep="0.65", label="CourseLens | Relational model (key fields)", labelloc=t, fontsize=20, fontname="DejaVu Sans"];
+ node [shape=record, style=filled, fillcolor="#F1F5F9", color="#64748B", fontname="DejaVu Sans", fontsize=11];
+ edge [color="#64748B", fontname="DejaVu Sans", fontsize=10, dir=both, arrowhead=crow, arrowtail=tee];
+ courses [label="{courses|PK course_code (TEXT)\l}", fillcolor="#DBEAFE"];
+ curriculum [label="{curriculum_courses|PK curriculum_year\lPK, FK course_code\lcourse names, credits\llecture / lab / self-study hours\lcategory, course_group\lsource_file, source_page, printed_page\l}", fillcolor="#D1FAE5"];
+ registration [label="{registration_records|PK record_id\lFK course_code\lteach_table_id, course names, credits\lacademic_year, semester\lsection, sec_pair, lect_or_prac\lday, start_time, end_time, room\lcurriculum_id, class_year, subject_group\lsource_file, root/group/record indices\l}", fillcolor="#FEF3C7"];
+ courses -> curriculum [label="1 to 0..N"];
+ courses -> registration [label="1 to 0..N"];
+ {rank=same; curriculum; registration;}
+}
